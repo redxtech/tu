@@ -131,7 +131,7 @@
               vscode-langservers-extracted # a bunch of language servers
 
               # elixir
-              elixir
+              beamPackages.elixir
               beamPackages.expert
 
               # go
@@ -200,7 +200,7 @@
               typescript
               vscode-extensions.vue.volar
               vtsls
-              vue-language-server
+              # vue-language-server # TODO: re-enable when using update pnpm
 
               # misc
               taplo # toml toolkit
