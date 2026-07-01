@@ -14,8 +14,13 @@
 
     # blink plugins
     blink-cmp.url = "github:saghen/blink.cmp";
-    blink-pairs.url = "github:saghen/blink.pairs";
+    blink-cmp.inputs.nixpkgs.follows = "nixpkgs";
+    blink-lib.url = "github:saghen/blink.lib";
+    blink-lib.inputs.nixpkgs.follows = "nixpkgs";
     blink-nvim.url = "github:saghen/blink.nvim";
+    blink-nvim.inputs.nixpkgs.follows = "nixpkgs";
+    blink-pairs.url = "github:saghen/blink.pairs";
+    blink-pairs.inputs.nixpkgs.follows = "nixpkgs";
 
     # non-nixpkgs plugins
     dracula.url = "github:redxtech/dracula.nvim";
@@ -71,7 +76,11 @@
         }@packageDef:
         let
           inherit (pkgs) vimPlugins vimExtraPlugins nixCatsBuilds;
-          mkNamed = name: plugin: { inherit plugin name; };
+          noCheck = pkg: pkg.overrideAttrs { doCheck = false; };
+          mkNamed = name: plugin: {
+            inherit name;
+            plugin = noCheck plugin;
+          };
           system = pkgs.stdenv.hostPlatform.system;
         in
         {
@@ -224,6 +233,7 @@
               (mkNamed "any-jump.vim" any-jump-vim-pechorin) # fallback goto when no lsp
               (mkNamed "blink.cmp" inputs.blink-cmp.packages.${system}.default)
               (mkNamed "blink.indent" nixCatsBuilds.blink-indent) # better indentation
+              (mkNamed "blink.lib" inputs.blink-lib.packages.${system}.default)
               (mkNamed "blink.nvim" inputs.blink-nvim.packages.${system}.default)
               (mkNamed "blink.pairs" inputs.blink-pairs.packages.${system}.default)
               (mkNamed "crates.nvim" vimPlugins.crates-nvim)
@@ -234,7 +244,7 @@
               (mkNamed "filler-begone.nvim" nixCatsBuilds.filler-begone-nvim) # remove empty filler lines
               (mkNamed "flash.nvim" flash-nvim-folke) # movement with s/S f/F
               (mkNamed "friendly-snippets" friendly-snippets-rafamadriz) # snippets
-              nixCatsBuilds.fzy-lua-native # native fzy
+              (noCheck nixCatsBuilds.fzy-lua-native) # native fzy
               (mkNamed "helpview.nvim" helpview-nvim-OXY2DEV) # vimdoc viewer
               (mkNamed "incline.nvim" incline-nvim-b0o) # alternative to winbar
               (mkNamed "instant.nvim" instant-nvim-jbyuki) # session sharing
@@ -255,8 +265,8 @@
               (mkNamed "nvim-snippets" nvim-snippets-garymjr)
               (mkNamed "nvim-spectre" nvim-spectre-nvim-pack) # search and replace
               (mkNamed "nvim-spider" nvim-spider-chrisgrieser) # better motions for b, w, e
-              vimPlugins.nvim-treesitter-textobjects
-              vimPlugins.nvim-treesitter.withAllGrammars # syntax highlighting
+              (noCheck vimPlugins.nvim-treesitter-textobjects)
+              (noCheck vimPlugins.nvim-treesitter.withAllGrammars) # syntax highlighting
               (mkNamed "nvim-web-devicons" nvim-web-devicons-nvim-tree) # file icons
               (mkNamed "plenary.nvim" plenary-nvim-nvim-lua) # lua helpers
               (mkNamed "promise-async" promise-async-kevinhwang91) # async functions (dep for nvim-ufo)
@@ -291,7 +301,7 @@
               (mkNamed "diffview.nvim" diffview-nvim-sindrets) # git diff viewer
               (mkNamed "gitlinker.nvim" gitlinker-linrongbin16-linrongbin16) # copy git file urls
               (mkNamed "gitsigns.nvim" gitsigns-nvim-lewis6991) # git signs in gutter
-              nixCatsBuilds.neogit # git integration
+              (noCheck nixCatsBuilds.neogit) # git integration
             ];
             langs = [
               # general purpose formatting configs

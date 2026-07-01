@@ -13,7 +13,7 @@ return {
 	{
 		'saghen/blink.cmp',
 		lazy = false,
-		dependencies = { 'rafamadriz/friendly-snippets' },
+		dependencies = { 'saghen/blink.lib', 'rafamadriz/friendly-snippets' },
 		---@module 'blink.cmp'
 		---@type blink.cmp.Config
 		opts = {
@@ -35,6 +35,7 @@ return {
 		'saghen/blink.pairs',
 		--- @module 'blink.pairs'
 		--- @type blink.pairs.Config
+		dependencies = { 'saghen/blink.lib' },
 		opts = {
 			mappings = {
 				enabled = true,
