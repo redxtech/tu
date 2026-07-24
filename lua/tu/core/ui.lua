@@ -218,7 +218,7 @@ return {
 					icon = ' ',
 					alt = { 'perf', 'OPTIM', 'optim', 'PERFORMANCE', 'performance', 'OPTIMIZE', 'optimize' },
 				},
-				NOTE = { icon = ' ', color = 'hint', alt = { 'note', 'INFO', 'info' } },
+				NOTE = { icon = '󰍨 ', color = 'hint', alt = { 'note', 'INFO', 'info' } },
 				TEST = {
 					icon = '⏲ ',
 					color = 'test',
