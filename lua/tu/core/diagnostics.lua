@@ -18,6 +18,7 @@ return {
 			{ '<leader>cS', '<cmd>Trouble lsp toggle<cr>', desc = 'LSP references/definitions/... (Trouble)' },
 			{ '<leader>xL', '<cmd>Trouble loclist toggle<cr>', desc = 'Location List (Trouble)' },
 			{ '<leader>xQ', '<cmd>Trouble qflist toggle<cr>', desc = 'Quickfix List (Trouble)' },
+			{ '<leader>td', '<cmd>Trouble todo<cr>', desc = 'Todos' },
 			{
 				'[q',
 				function()
