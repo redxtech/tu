@@ -1,0 +1,7 @@
+result
+result-*
+.direnv/
+.pi-subagents/
+
+# Local development configuration is expected outside this checkout.
+.luarc.json
