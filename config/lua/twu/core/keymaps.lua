@@ -11,7 +11,9 @@ map('n', '<leader>|', '<cmd>vsplit<cr>', { desc = 'Split right' })
 map('n', '<leader>h', '<cmd>nohlsearch<cr>', { desc = 'Clear search highlight' })
 
 map({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = 'Down' })
+map({ 'n', 'x' }, '<Down>', "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = 'Down' })
 map({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, desc = 'Up' })
+map({ 'n', 'x' }, '<Up>', "v:count == 0 ? 'gk' : 'k'", { expr = true, desc = 'Up' })
 map('n', '<C-h>', '<C-w>h', { desc = 'Window left' })
 map('n', '<C-j>', '<C-w>j', { desc = 'Window down' })
 map('n', '<C-k>', '<C-w>k', { desc = 'Window up' })
@@ -22,14 +24,27 @@ map('n', '<S-l>', '<cmd>bnext<cr>', { desc = 'Next buffer' })
 map('n', '[b', '<cmd>bprevious<cr>', { desc = 'Previous buffer' })
 map('n', ']b', '<cmd>bnext<cr>', { desc = 'Next buffer' })
 map('n', '<leader>bb', '<cmd>buffer #<cr>', { desc = 'Other buffer' })
-map('n', '<leader>bd', '<cmd>bdelete<cr>', { desc = 'Delete buffer' })
+map('n', '<leader><backspace>', '<cmd>buffer #<cr>', { desc = 'Other buffer' })
 
+map({ 'i', 'n' }, '<Esc>', '<cmd>nohlsearch<cr><Esc>', { desc = 'Clear search highlight' })
 map('n', 'n', "'Nn'[v:searchforward].'zv'", { expr = true, desc = 'Next result' })
+map('x', 'n', "'Nn'[v:searchforward]", { expr = true, desc = 'Next result' })
+map('o', 'n', "'Nn'[v:searchforward]", { expr = true, desc = 'Next result' })
 map('n', 'N', "'nN'[v:searchforward].'zv'", { expr = true, desc = 'Previous result' })
+map('x', 'N', "'nN'[v:searchforward]", { expr = true, desc = 'Previous result' })
+map('o', 'N', "'nN'[v:searchforward]", { expr = true, desc = 'Previous result' })
 map('n', '<leader>qq', '<cmd>qall<cr>', { desc = 'Quit all' })
 map('n', '<leader>qQ', '<cmd>qall!<cr>', { desc = 'Force quit all' })
 map('n', '<leader>uw', '<cmd>set wrap!<cr>', { desc = 'Toggle wrapping' })
 map('n', '<leader>nr', '<cmd>set relativenumber!<cr>', { desc = 'Toggle relative numbers' })
+map({ 'i', 'n' }, '<C-a>', 'ggVG', { desc = 'Select all' })
+map('v', '<', '<gv', { desc = 'Indent left' })
+map('v', '>', '>gv', { desc = 'Indent right' })
+
+map('n', '<leader>ww', '<C-w>p', { desc = 'Other window' })
+map('n', '<leader>wd', '<C-w>c', { desc = 'Delete window' })
+map('n', '<leader>wh', '<C-w>s', { desc = 'Split below' })
+map('n', '<leader>wv', '<C-w>v', { desc = 'Split right' })
 
 map('n', '<leader>cd', vim.diagnostic.open_float, { desc = 'Line diagnostics' })
 map('n', ']d', function()
@@ -38,6 +53,24 @@ end, { desc = 'Next diagnostic' })
 map('n', '[d', function()
   vim.diagnostic.jump({ count = -1, float = true })
 end, { desc = 'Previous diagnostic' })
+for lhs, spec in pairs({
+  [']e'] = { 1, vim.diagnostic.severity.ERROR, 'Next error' },
+  ['[e'] = { -1, vim.diagnostic.severity.ERROR, 'Previous error' },
+  [']w'] = { 1, vim.diagnostic.severity.WARN, 'Next warning' },
+  ['[w'] = { -1, vim.diagnostic.severity.WARN, 'Previous warning' },
+}) do
+  local count, severity, desc = unpack(spec)
+  map('n', lhs, function()
+    vim.diagnostic.jump({ count = count, severity = severity, float = true })
+  end, { desc = desc })
+end
+
+map('n', '<leader>dps', function()
+  require('plenary.profile').start('profile.log', { flame = true })
+end, { desc = 'Start Lua profiling' })
+map('n', '<leader>dpS', function()
+  require('plenary.profile').stop()
+end, { desc = 'Stop Lua profiling' })
 
 map({ 'n', 'v' }, '<leader>p', '"+p', { desc = 'Paste from clipboard' })
 map({ 'n', 'v' }, '<leader>P', '"+P', { desc = 'Paste before from clipboard' })
@@ -51,7 +84,10 @@ map('v', '<leader>Y', function()
     c = 'c',
     cpp = 'cpp',
     css = 'css',
+    elixir = 'ex',
+    fish = 'fish',
     go = 'go',
+    graphql = 'graphql',
     html = 'html',
     javascript = 'js',
     javascriptreact = 'jsx',
@@ -60,12 +96,18 @@ map('v', '<leader>Y', function()
     markdown = 'md',
     nix = 'nix',
     python = 'py',
+    ruby = 'rb',
+    sass = 'sass',
+    scss = 'scss',
     rust = 'rs',
     sh = 'sh',
     toml = 'toml',
     typescript = 'ts',
     typescriptreact = 'tsx',
+    vue = 'vue',
+    svelte = 'svelte',
     yaml = 'yaml',
+    zsh = 'zsh',
   }
 
   vim.cmd.normal({ '"zy', bang = true })

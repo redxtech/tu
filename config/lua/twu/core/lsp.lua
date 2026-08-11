@@ -23,8 +23,9 @@ local function on_attach(_, bufnr)
   map('K', vim.lsp.buf.hover, 'Hover')
   map('gK', vim.lsp.buf.signature_help, 'Signature help')
   map('<C-k>', vim.lsp.buf.signature_help, 'Signature help', 'i')
-  map('<leader>cr', vim.lsp.buf.rename, 'Rename')
-  map('<leader>ca', vim.lsp.buf.code_action, 'Code action', { 'n', 'v' })
+  map('<leader>cA', function()
+    vim.lsp.buf.code_action({ context = { only = { 'source' }, diagnostics = {} } })
+  end, 'Source action')
   map('<leader>cL', '<cmd>checkhealth vim.lsp<cr>', 'LSP health')
 end
 
@@ -32,6 +33,7 @@ return {
   {
     'nvim-lspconfig',
     priority = 50,
+    dep_of = { 'nvim-vtsls' },
     lsp = function(plugin)
       local server = vim.tbl_deep_extend('force', {
         capabilities = require('blink.cmp').get_lsp_capabilities(),
@@ -43,6 +45,44 @@ return {
       vim.lsp.config('*', {
         on_attach = on_attach,
       })
+    end,
+  },
+  {
+    'fastaction.nvim',
+    keys = {
+      {
+        '<leader>a',
+        function()
+          require('fastaction').code_action()
+        end,
+        desc = 'Fast code action',
+      },
+    },
+    after = function()
+      require('fastaction').setup({})
+    end,
+  },
+  {
+    'tiny-code-action.nvim',
+    event = 'LspAttach',
+    keys = {
+      {
+        '<leader>ca',
+        function()
+          require('tiny-code-action').code_action()
+        end,
+        desc = 'Code action',
+      },
+    },
+    after = function()
+      require('tiny-code-action').setup({})
+    end,
+  },
+  {
+    'any-jump.vim',
+    keys = { { '<leader>j', '<cmd>AnyJump<cr>', desc = 'Grep references' } },
+    before = function()
+      vim.g.any_jump_disable_default_keybindings = 1
     end,
   },
 }

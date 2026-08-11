@@ -21,5 +21,7 @@ lze.load({
   { import = 'twu.statusline' },
   { import = 'twu.git' },
   { import = 'twu.langs' },
+  { import = 'twu.utils' },
+  { import = 'twu.debug' },
   { import = 'twu.ai' },
 })

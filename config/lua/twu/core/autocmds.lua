@@ -32,14 +32,25 @@ autocmd('BufReadPost', {
 autocmd('FileType', {
   group = general,
   pattern = {
+    'AvanteAsk',
+    'AvanteInput',
     'blink-tree',
     'checkhealth',
     'git',
+    'gitsigns-blame',
     'help',
     'lspinfo',
     'man',
     'NeogitStatus',
+    'notify',
+    'PlenaryTestPopup',
     'qf',
+    'query',
+    'spectre_panel',
+    'startuptime',
+    'toggleterm',
+    'Trouble',
+    'tsplayground',
   },
   callback = function(event)
     vim.keymap.set('n', 'q', '<cmd>close<cr>', {

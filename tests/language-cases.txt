@@ -1,0 +1,8 @@
+# label|file relative to TWU_LANGUAGE_ROOT|expected filetype|expected clients|optional User event
+python|python/main.py|python|basedpyright,ruff|
+go|go/main.go|go|gopls|
+typescript|typescript/index.ts|typescript|vtsls|
+shell|shell/script.sh|sh|bashls|
+terraform|terraform/main.tf|terraform|terraformls|
+yaml|yaml/config.yaml|yaml|yamlls|
+rust|rust/src/main.rs|rust|rust-analyzer|

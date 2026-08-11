@@ -29,7 +29,7 @@ return {
           },
         },
         sources = {
-          default = { 'lsp', 'path', 'buffer' },
+          default = { 'lsp', 'path', 'snippets', 'buffer' },
           providers = {
             path = { score_offset = 50 },
             lsp = { score_offset = 40 },
@@ -64,6 +64,13 @@ return {
     end,
   },
   {
+    'nvim-snippets',
+    dep_of = { 'blink.nvim' },
+    after = function()
+      require('snippets').setup({ create_cmp_source = false, friendly_snippets = true })
+    end,
+  },
+  {
     'blink.nvim',
     lazy = false,
     keys = {
@@ -76,6 +83,7 @@ return {
     after = function()
       require('blink').setup({
         chartoggle = { enabled = true },
+        cmp = { enabled = false },
         tree = {
           enabled = true,
           hidden_by_default = true,

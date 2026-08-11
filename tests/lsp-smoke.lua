@@ -40,8 +40,8 @@ end
 
 local ok, err = xpcall(function()
   vim.cmd.cd(vim.fn.fnameescape(smoke_dir))
-  assert_lsp('smoke.lua', 'lua', 'lua_ls')
-  assert_lsp('smoke.nix', 'nix', 'nixd')
+  assert_lsp('smoke.lua', 'lua', 'emmylua_ls')
+  assert_lsp('smoke.nix', 'nix', 'nil_ls')
 end, debug.traceback)
 
 stop_clients()

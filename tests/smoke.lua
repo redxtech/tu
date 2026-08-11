@@ -1,5 +1,5 @@
-local original_notify = vim.notify
-local setup_errors = {}
+local original_notify = _G.TWU_ORIGINAL_NOTIFY or vim.notify
+local setup_errors = _G.TWU_SMOKE_ERRORS or {}
 
 local function capture_notify(message, level, opts)
   if type(level) == 'number' and level >= vim.log.levels.ERROR then
@@ -15,24 +15,109 @@ local function run_assertions()
   local lze = require('lze')
   vim.notify = capture_notify
 
+  -- nvim-vtsls imports lspconfig.util from its after hook. Load it first so
+  -- this test proves the dependency edge rather than masking it through the
+  -- alphabetical/manual trigger order.
+  local vtsls_state = lze.state('nvim-vtsls')
+  assert(vtsls_state ~= nil, 'nvim-vtsls is not registered with lze')
+  if vtsls_state == true then
+    lze.trigger_load('nvim-vtsls')
+  end
+  assert(pcall(require, 'lspconfig.util'), 'nvim-vtsls did not load nvim-lspconfig first')
+
+  -- The compiled fzy package used to propagate a second, start-loaded copy of
+  -- Telescope. That made lze remove its command stub without re-sourcing the
+  -- optional package's plugin/telescope.lua when a Telescope key was pressed.
+  local telescope_state = lze.state('telescope.nvim')
+  assert(telescope_state ~= nil, 'telescope.nvim is not registered with lze')
+  if telescope_state == true then
+    lze.trigger_load('telescope.nvim')
+  end
+  assert(vim.fn.exists(':Telescope') == 2, 'Telescope command disappeared after lazy loading')
+  assert(vim.fn.maparg('<leader>.', 'n') ~= '', 'Telescope buffer mapping missing')
+
   for _, name in ipairs({
     'dracula.nvim',
     'blink.cmp',
     'blink.pairs',
     'blink.indent',
+    'blink.nvim',
+    'nvim-snippets',
     'nvim-lspconfig',
+    'fastaction.nvim',
+    'tiny-code-action.nvim',
+    'any-jump.vim',
     'telescope.nvim',
+    'telescope-fzy-native.nvim',
+    'smart-open.nvim',
+    'telescope-zoxide',
+    'telescope-repo.nvim',
+    'treesj',
+    'nvim-spectre',
+    'mini.nvim',
+    'dashboard-nvim',
+    'trouble.nvim',
+    'diagflow.nvim',
+    'lsp_lines.nvim',
+    'efmls-configs-nvim',
+    'lsp-format.nvim',
+    'flash.nvim',
+    'nvim-spider',
+    'nvim-navbuddy',
+    'nvim-notify',
+    'noice.nvim',
+    'overseer.nvim',
+    'toggleterm.nvim',
+    'flatten.nvim',
+    'incline.nvim',
+    'edgy.nvim',
+    'which-key.nvim',
+    'filler-begone.nvim',
+    'live-rename.nvim',
+    'goto-preview',
+    'fidget.nvim',
+    'satellite.nvim',
+    'todo-comments.nvim',
+    'nvim-colorizer.lua',
+    'helpview.nvim',
     'neovim-session-manager',
     'neovim-project',
     'instant.nvim',
     'sharing.nvim',
     'bufferline.nvim',
+    'nvim-navic',
     'lualine.nvim',
     'diffview.nvim',
     'neogit',
     'gitlinker.nvim',
+    'gitsigns.nvim',
+    'lazydev.nvim',
+    'venv-selector.nvim',
+    'rustaceanvim',
+    'crates.nvim',
+    'nvim-ts-autotag',
+    'nvim-vtsls',
+    'tsc.nvim',
+    'vim-helm',
+    'nvim-numbertoggle',
+    'tabs-vs-spaces.nvim',
+    'oil.nvim',
+    'scrollofffraction.nvim',
+    'numb.nvim',
+    'nix-reaver.nvim',
+    'nix-develop.nvim',
+    'nvim-silicon',
+    'url-open',
+    'sort.nvim',
+    'better-escape.nvim',
+    'screenkey.nvim',
+    'nvim-ufo',
+    'nvim-lightbulb',
+    'nvim-dap',
   }) do
-    if lze.state(name) == true then
+    local state = lze.state(name)
+    assert(state ~= nil, name .. ' is not registered with lze')
+    if state == true then
       lze.trigger_load(name)
     end
   end
@@ -56,6 +141,16 @@ local function run_assertions()
     'diffview',
     'neogit',
     'gitlinker',
+    'gitsigns',
+    'mini.bufremove',
+    'trouble',
+    'noice',
+    'notify',
+    'overseer',
+    'toggleterm',
+    'oil',
+    'ufo',
+    'dap',
   }) do
     assert(pcall(require, module), 'failed to require ' .. module)
   end
@@ -65,10 +160,50 @@ local function run_assertions()
     'curl',
     'rg',
     'fd',
+    'emmylua_ls',
     'lua-language-server',
     'stylua',
+    'nil',
     'nixd',
     'nixfmt',
+    'efm-langserver',
+    'dprint',
+    'treefmt',
+    'expert',
+    'elixir',
+    'go',
+    'basedpyright-langserver',
+    'ruff',
+    'gopls',
+    'bash-language-server',
+    'marksman',
+    'rust-analyzer',
+    'cargo',
+    'rustc',
+    'rustfmt',
+    'gdb',
+    'lldb',
+    'debugpy',
+    'shellcheck',
+    'shellharden',
+    'shfmt',
+    'terraform',
+    'terraform-ls',
+    'tflint',
+    'yaml-language-server',
+    'kubectl',
+    'helm_ls',
+    'biome',
+    'eslint',
+    'prettier',
+    'prettierd',
+    'svelteserver',
+    'tailwindcss-language-server',
+    'typescript-language-server',
+    'vtsls',
+    'vue-language-server',
+    'taplo',
+    'silicon',
     'sm-agent',
   }) do
     assert(vim.fn.executable(executable) == 1, executable .. ' is missing from PATH')
@@ -77,6 +212,7 @@ local function run_assertions()
   for _, command in ipairs({
     'BlinkTree',
     'NeovimProjectLoad',
+    'NeovimProjectLoadDashboard',
     'NeovimProjectDiscover',
     'NeovimProjectHistory',
     'SessionManager',
@@ -89,15 +225,61 @@ local function run_assertions()
     'InstantOpenAll',
     'InstantStartServer',
     'InstantMark',
+    'Trouble',
+    'OverseerRun',
+    'ToggleTerm',
+    'Oil',
+    'NixDevelop',
+    'NixReaver',
+    'Silicon',
+    'Screenkey',
+    'VenvSelect',
+    'TSC',
   }) do
     assert(vim.fn.exists(':' .. command) == 2, command .. ' command missing')
   end
 
   assert(vim.g.colors_name == 'dracula', 'Dracula colorscheme is not active')
-  if not vim.api.nvim_get_runtime_file('lsp/lua_ls.lua', false)[1] then
+  assert(vim.fn.maparg('<M-j>', 'n') ~= '', 'move-line mapping missing')
+  assert(vim.fn.maparg('<M-k>', 'v') ~= '', 'move-block mapping missing')
+
+  for _, server in ipairs({
+    'bashls',
+    'basedpyright',
+    'biome',
+    'cssls',
+    'dprint',
+    'efm',
+    'eslint',
+    'expert',
+    'gopls',
+    'graphql',
+    'helm_ls',
+    'html',
+    'jsonls',
+    'emmylua_ls',
+    'marksman',
+    'nil_ls',
+    'ruff',
+    'svelte',
+    'tailwindcss',
+    'terraformls',
+    'tflint',
+    'vtsls',
+    'vue_ls',
+    'yamlls',
+  }) do
+    assert(vim.lsp.config[server] ~= nil, server .. ' LSP configuration missing')
+  end
+
+  assert(vim.filetype.match({ filename = 'main.tf' }) == 'terraform', 'Terraform filetype detection missing')
+  local parser_ok, parser = pcall(vim.treesitter.get_string_parser, 'local value = 1', 'lua')
+  assert(parser_ok and parser ~= nil, 'bundled Lua Treesitter parser is unavailable')
+
+  if not vim.api.nvim_get_runtime_file('lsp/emmylua_ls.lua', false)[1] then
     vim.cmd.packadd('nvim-lspconfig')
   end
-  assert(vim.api.nvim_get_runtime_file('lsp/lua_ls.lua', false)[1], 'nvim-lspconfig is not on the runtime path')
+  assert(vim.api.nvim_get_runtime_file('lsp/emmylua_ls.lua', false)[1], 'nvim-lspconfig is not on the runtime path')
   assert(
     pcall(function()
       require('ffi').load('libgit2')
@@ -134,10 +316,12 @@ local function finish()
     if final_ok then
       vim.cmd('qall')
     else
-      vim.api.nvim_err_writeln('twu smoke check failed: ' .. tostring(final_err))
+      local message = 'twu smoke check failed: ' .. tostring(final_err)
+      io.stderr:write(message .. '\n')
+      vim.api.nvim_err_writeln(message)
       vim.cmd('cquit 1')
     end
-  end, 10)
+  end, 100)
 end
 
 vim.defer_fn(finish, 10)

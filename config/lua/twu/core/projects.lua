@@ -1,3 +1,12 @@
+vim.api.nvim_create_user_command('NeovimProjectLoadDashboard', function(args)
+  local project = args.args
+  local home = vim.env.HOME
+  if home then
+    project = project:gsub('^' .. vim.pesc(home), '~')
+  end
+  vim.cmd('NeovimProjectLoad ' .. vim.fn.fnameescape(project))
+end, { nargs = 1 })
+
 return {
   {
     'neovim-session-manager',
@@ -6,6 +15,7 @@ return {
   {
     'neovim-project',
     cmd = { 'NeovimProjectLoad', 'NeovimProjectDiscover', 'NeovimProjectHistory' },
+    on_require = { 'neovim-project', 'telescope._extensions.neovim-project' },
     keys = {
       { '<leader>fp', '<cmd>Telescope neovim-project discover<cr>', desc = 'Projects' },
       { '<leader>fh', '<cmd>Telescope neovim-project history<cr>', desc = 'Sessions' },

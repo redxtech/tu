@@ -16,14 +16,24 @@ return {
           numbers = function(opts)
             return opts.raise(opts.ordinal)
           end,
-          close_command = 'bdelete! %d',
-          middle_mouse_command = 'bdelete! %d',
+          close_command = function(bufnr)
+            require('mini.bufremove').delete(bufnr)
+          end,
+          middle_mouse_command = function(bufnr)
+            require('mini.bufremove').delete(bufnr, true)
+          end,
           right_mouse_command = 'BufferLineTogglePin',
           diagnostics = 'nvim_lsp',
           offsets = {
             {
               filetype = 'blink-tree',
               text = 'Blink Tree',
+              text_align = 'left',
+              separator = true,
+            },
+            {
+              filetype = 'neo-tree',
+              text = 'Neo Tree',
               text_align = 'left',
               separator = true,
             },

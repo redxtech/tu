@@ -82,6 +82,46 @@ inputs.twu.wrappers.tu.wrap {
 To make this repository's `packages.*.tu` nightly by default, set
 `twu.neovim.useNightly = true` in `nix/tu.nix`.
 
+## Included configuration
+
+This flake ports the enabled configuration from
+[`redxtech/tu`](https://github.com/redxtech/tu) at revision
+`49aa4fa5b1b7ee1c2b936ef3c26ae3348beeb442` while replacing nixCats and
+Lazy.nvim with `nix-wrapper-modules`, `lze`, and `lzextras`.
+
+Highlights include:
+
+- Blink completion, snippets, pairs, indentation, character toggles, and file
+  tree.
+- Telescope with native fzy matching, smart-open history, repository search,
+  and zoxide integration.
+- Native LSP configuration, live rename, code-action pickers, Navbuddy,
+  diagnostics through Trouble/diagflow/lsp_lines, and asynchronous formatting
+  through EFM and lsp-format.
+- Treesitter parsers bundled for all grammars, Treesj structural joining,
+  Spectre workspace replacement, Mini text objects/surround/buffer removal,
+  and Flash/Spider movement.
+- Dracula UI with dashboard, bufferline, lualine/Navic, Incline, Edgy, Noice,
+  Fidget, notifications, scrollbar, TODO highlighting, color previews, and
+  which-key.
+- Neogit, Diffview, Gitsigns, and Gitlinker integration.
+- Projects and sessions, Oil, ToggleTerm, Overseer, UFO folds, URL opening,
+  Nix shell/revision helpers, code screenshots, collaboration, and screen-key
+  display.
+- `nvim-dap` plus bundled GDB, LLDB, and debugpy. The upstream configuration
+  currently leaves Debugmaster disabled and adapter selection to each project.
+
+Language tooling is bundled for Lua, Nix, shell, Elixir, Go, Markdown, Python,
+Rust, Terraform, TOML, YAML/Kubernetes/Helm, and web projects including
+JavaScript, TypeScript, JSON, HTML, CSS, GraphQL, Svelte, Tailwind, and Vue.
+The closure includes the configured language servers, formatters, linters, Rust
+and Go toolchains, Terraform tools, and every Treesitter grammar; installation
+is therefore substantially larger than a minimal Neovim package, but it does
+not depend on Mason or runtime downloads.
+
+Configuration remains divided by concern under `config/lua/twu/`: `core`,
+`bufferline`, `statusline`, `git`, `langs`, `utils`, `debug`, and `ai`.
+
 ## Plugin sources
 
 Plugin selection is centralized in `nix/plugins/default.nix`:
@@ -96,6 +136,9 @@ Plugin selection is centralized in `nix/plugins/default.nix`:
 
 The Supermaven agent is fetched reproducibly by Nix and the plugin is patched to
 use the immutable store path instead of downloading an executable at runtime.
+The four `moveline.nvim` mappings are implemented with native Neovim commands:
+both available package sets expose only unbuilt Rust source without a lockfile,
+so the native mappings avoid an unreproducible runtime Cargo build.
 
 ## External services and applications
 
@@ -104,10 +147,11 @@ Supermaven's external service to provide suggestions. The
 `<leader>Y` visual-mode paste mapping uploads only the selected text to
 `paste.super.fish`, and only when the mapping is invoked. Collaboration features
 (`instant.nvim` and `sharing.nvim`) and Git-link features use external/network
-applications when their commands or mappings are invoked.
-
-Configuration is split under `config/lua/twu/` into `core`, `bufferline`,
-`statusline`, `git`, `langs`, and `ai` categories.
+applications when their commands or mappings are invoked. `nix-reaver.nvim`
+queries GitHub and Nix when explicitly invoked. URL-opening and Git-link
+mappings launch the configured external browser, while Silicon runs the bundled
+local screenshot tool. ToggleTerm and Overseer execute shells or project tasks
+only after their mappings or commands are used.
 
 ## Development and checks
 
@@ -117,9 +161,20 @@ nix fmt
 nix flake check -L --accept-flake-config
 ```
 
-The checks build both packages, launch `tu` headlessly, verify that an empty
-home makes `tu-dev` use the bundled fallback, and exercise the natural
-`lzextras` LSP activation path for both Lua (`lua_ls`) and Nix (`nixd`).
+The checks build both packages, launch `tu` and `tu-dev` headlessly, and verify
+that an empty home makes `tu-dev` use the bundled fallback. They also:
+
+- reject duplicate plugin names across `pack/start` and `pack/opt`;
+- load every offline-safe plugin first in an isolated Neovim process, checking
+  its modules, surviving commands, dependency edges, and deferred errors;
+- exercise real key, command, event, and filetype triggers;
+- exercise natural `lzextras` LSP activation for Lua (`emmylua_ls`) and Nix
+  (`nil_ls`); and
+- open minimal Python, Go, TypeScript, shell, Terraform, YAML, and Rust projects,
+  then require the expected language servers, capabilities, and buffer-local
+  mappings.
+
+External services are not contacted by the test suite.
 
 Only x86_64 Linux is currently exposed. The locked nixpkgs-unstable 26.11 has
 removed x86_64 Darwin support; Darwin can be re-added to `systems` if upstream
