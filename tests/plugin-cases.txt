@@ -43,6 +43,7 @@ satellite.nvim|satellite||
 todo-comments.nvim|todo-comments|TodoQuickFix|trouble.nvim
 nvim-colorizer.lua|colorizer||
 helpview.nvim|helpview||
+img-clip.nvim|img-clip|PasteImage|
 neovim-session-manager|session_manager|SessionManager|
 neovim-project|neovim-project|NeovimProjectLoad|neovim-session-manager,telescope.nvim
 instant.nvim||InstantStatus|
@@ -64,6 +65,7 @@ vim-helm|||
 nvim-numbertoggle|||
 tabs-vs-spaces.nvim|||
 oil.nvim|oil|Oil|
+pi.nvim|pi|Pi|img-clip.nvim
 scrollofffraction.nvim|||
 numb.nvim|numb||
 nix-reaver.nvim|nix-reaver|NixReaver|

@@ -93,6 +93,8 @@ Highlights include:
 
 - Blink completion, snippets, pairs, indentation, character toggles, and file
   tree.
+- In-editor pi coding-agent sessions with image attachments, plus Supermaven
+  inline suggestions.
 - Telescope with native fzy matching, smart-open history, repository search,
   and zoxide integration.
 - Native LSP configuration, live rename, code-action pickers, Navbuddy,
@@ -133,9 +135,13 @@ Plugin selection is centralized in `nix/plugins/default.nix`:
    `blink.cmp`, `blink.pairs`, `blink.nvim`, `lzextras`, and the Dracula fork.
 4. `sharing.nvim`, which is in neither collection and has no flake, is packaged
    locally in `nix/plugins/sharing-nvim.nix`.
+5. `alex35mil/pi.nvim` is packaged locally from a source input because the
+   `vimPlugins.pi-nvim` attribute refers to a different project.
 
 The Supermaven agent is fetched reproducibly by Nix and the plugin is patched to
 use the immutable store path instead of downloading an executable at runtime.
+The bundled `pi` executable comes from the `pi` package exported by
+[`numtide/llm-agents.nix`](https://github.com/numtide/llm-agents.nix).
 The four `moveline.nvim` mappings are implemented with native Neovim commands:
 both available package sets expose only unbuilt Rust source without a lockfile,
 so the native mappings avoid an unreproducible runtime Cargo build.
@@ -143,9 +149,11 @@ so the native mappings avoid an unreproducible runtime Cargo build.
 ## External services and applications
 
 Supermaven starts automatically on `InsertEnter` and transmits editor context to
-Supermaven's external service to provide suggestions. The
-`<leader>Y` visual-mode paste mapping uploads only the selected text to
-`paste.super.fish`, and only when the mapping is invoked. Collaboration features
+Supermaven's external service to provide suggestions. `pi.nvim` starts the bundled
+`pi` executable only when a Pi command is invoked; its network activity depends
+on the configured pi model provider. The `<leader>Y` visual-mode paste mapping
+uploads only the selected text to `paste.super.fish`, and only when the mapping
+is invoked. Collaboration features
 (`instant.nvim` and `sharing.nvim`) and Git-link features use external/network
 applications when their commands or mappings are invoked. `nix-reaver.nvim`
 queries GitHub and Nix when explicitly invoked. URL-opening and Git-link
@@ -182,8 +190,8 @@ support returns, without changing the wrapper or Lua layout.
 
 ## Cachix and CI
 
-The flake declares the public `gabedunn` and `nix-community` caches. Nix can
-substitute from them only when you accept the flake configuration (for example,
+The flake declares the public `gabedunn`, `nix-community`, and Numtide caches.
+Nix can substitute from them only when you accept the flake configuration (for example,
 with `--accept-flake-config`) or trust the same settings in your Nix
 configuration. To use the `gabedunn` cache manually:
 

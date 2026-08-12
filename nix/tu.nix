@@ -221,6 +221,7 @@ in
         lazy = true;
         data = [
           (optionalPlugin "better-escape.nvim" plugins.better-escape-nvim)
+          (optionalPlugin "img-clip.nvim" plugins.img-clip-nvim)
           (optionalPlugin "nix-develop.nvim" plugins.nix-develop-nvim)
           (optionalPlugin "nix-reaver.nvim" plugins.nix-reaver-nvim)
           (optionalPlugin "numb.nvim" plugins.numb-nvim)
@@ -239,12 +240,19 @@ in
       };
 
       debug = optionalPlugin "nvim-dap" plugins.nvim-dap;
-      ai = optionalPlugin "supermaven-nvim" plugins.supermaven-nvim;
+      ai = {
+        lazy = true;
+        data = [
+          (optionalPlugin "pi.nvim" plugins.pi-nvim)
+          (optionalPlugin "supermaven-nvim" plugins.supermaven-nvim)
+        ];
+      };
     };
 
     runtimePkgs =
       (with pkgs; [
         git
+        coreutils
         curl
         fd
         fzy
@@ -317,6 +325,7 @@ in
         gdb
         lldb
         silicon
+        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
         plugins.supermaven-agent
       ])
       ++ lib.optionals pkgs.stdenv.isLinux (

@@ -42,6 +42,8 @@ in
 
   dracula-nvim = inputs.dracula.packages.${system}.default;
   sharing-nvim = pkgs.callPackage ./sharing-nvim.nix { src = inputs.sharing-src; };
+  # nixpkgs' pi-nvim attribute is a different project.
+  pi-nvim = pkgs.callPackage ./pi-nvim.nix { src = inputs.pi-nvim-src; };
 
   any-jump-vim = fromSources "any-jump-vim-pechorin" "any-jump-vim";
   better-escape-nvim = fromSources "better-escape-nvim-max397574" "better-escape-nvim";
@@ -63,6 +65,7 @@ in
   gitsigns-nvim = fromSources "gitsigns-nvim-lewis6991" "gitsigns-nvim";
   goto-preview = fromSources "goto-preview-rmagatti" "goto-preview";
   helpview-nvim = fromSources "helpview-nvim-OXY2DEV" "helpview-nvim";
+  img-clip-nvim = fromSources "img-clip-nvim-HakonHarnes" "img-clip-nvim";
   incline-nvim = fromSources "incline-nvim-b0o" "incline-nvim";
   instant-nvim = fromSources "instant-nvim-jbyuki" "instant-nvim";
   lazydev-nvim = fromSources "lazydev-nvim-folke" "lazydev-nvim";

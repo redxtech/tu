@@ -5,10 +5,12 @@
     extra-substituters = [
       "https://gabedunn.cachix.org"
       "https://nix-community.cachix.org"
+      "https://cache.numtide.com"
     ];
     extra-trusted-public-keys = [
       "gabedunn.cachix.org-1:wLWTKadNjpr2Op3rBnDZMUmUEPPIoKG87oY4PmBP8qU="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
 
@@ -29,6 +31,8 @@
       url = "github:NixNeovim/NixNeovimPlugins";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";
@@ -66,6 +70,11 @@
 
     sharing-src = {
       url = "github:redxtech/sharing.nvim";
+      flake = false;
+    };
+
+    pi-nvim-src = {
+      url = "github:alex35mil/pi.nvim";
       flake = false;
     };
   };
@@ -154,6 +163,34 @@
                     done < ${./tests/plugin-cases.txt}
                     touch "$out"
                   '';
+
+              tu-pi-runtime =
+                let
+                  fakeClipboard = pkgs.writeShellScriptBin "wl-paste" ''
+                    printf %s fake-png-bytes
+                  '';
+                in
+                pkgs.runCommand "tu-pi-runtime-check" { } ''
+                  home="$TMPDIR/home"
+                  mkdir -p \
+                    "$home/.config" \
+                    "$home/.cache" \
+                    "$home/.local/state" \
+                    "$home/.pi/agent"
+                  ${pkgs.coreutils}/bin/timeout 30 \
+                    ${pkgs.coreutils}/bin/env -i \
+                      HOME="$home" \
+                      XDG_CONFIG_HOME="$home/.config" \
+                      XDG_CACHE_HOME="$home/.cache" \
+                      XDG_STATE_HOME="$home/.local/state" \
+                      PI_CODING_AGENT_DIR="$home/.pi/agent" \
+                      WAYLAND_DISPLAY=twu-test \
+                      PATH=${fakeClipboard}/bin:${pkgs.bash}/bin \
+                      ${config.packages.tu}/bin/tu \
+                        --cmd "luafile ${./tests/pre-init.lua}" \
+                        --headless "+luafile ${./tests/pi-runtime-smoke.lua}"
+                  touch "$out"
+                '';
 
               tu-triggers = pkgs.runCommand "tu-trigger-check" { nativeBuildInputs = [ pkgs.coreutils ]; } ''
                 export HOME="$TMPDIR/home"
