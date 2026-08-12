@@ -14,8 +14,7 @@ return {
   },
   {
     'neovim-project',
-    cmd = { 'NeovimProjectLoad', 'NeovimProjectDiscover', 'NeovimProjectHistory' },
-    on_require = { 'neovim-project', 'telescope._extensions.neovim-project' },
+    lazy = false,
     keys = {
       { '<leader>fp', '<cmd>Telescope neovim-project discover<cr>', desc = 'Projects' },
       { '<leader>fh', '<cmd>Telescope neovim-project history<cr>', desc = 'Sessions' },
@@ -39,16 +38,33 @@ return {
         },
       })
 
+      local function session_loaded()
+        for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+          if vim.api.nvim_buf_is_loaded(bufnr) and vim.api.nvim_buf_get_name(bufnr) ~= '' then
+            vim.api.nvim_buf_call(bufnr, function()
+              vim.cmd('filetype detect')
+            end)
+          end
+        end
+
+        if vim.fn.exists(':BlinkTree') == 2 then
+          vim.cmd('BlinkTree open silent')
+        end
+      end
+
       local group = vim.api.nvim_create_augroup('TuSessions', { clear = true })
       vim.api.nvim_create_autocmd('User', {
         pattern = 'SessionLoadPost',
         group = group,
-        callback = function()
-          if vim.fn.exists(':BlinkTree') == 2 then
-            vim.cmd('BlinkTree open silent')
-          end
-        end,
+        callback = session_loaded,
       })
+
+      -- The wrapped config initializes after VimEnter, so Session Manager's
+      -- VimEnter hook cannot restore a session unless startup is replayed here.
+      require('session_manager').autoload_session()
+      -- Session Manager emits SessionLoadPost while sourcing the session, before
+      -- the restored buffers and tabs exist, so finish our own post-load work now.
+      session_loaded()
     end,
   },
 }

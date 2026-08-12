@@ -40,7 +40,7 @@ in
   blink-nvim = noCheck inputs.blink-nvim.packages.${system}.default;
   blink-indent = fromSources "blink-indent-saghen" "blink-indent";
 
-  dracula-nvim = inputs.dracula.packages.${system}.default;
+  dracula-nvim = pkgs.callPackage ./dracula-nvim.nix { src = inputs.dracula-src; };
   sharing-nvim = pkgs.callPackage ./sharing-nvim.nix { src = inputs.sharing-src; };
   # nixpkgs' pi-nvim attribute is a different project.
   pi-nvim = pkgs.callPackage ./pi-nvim.nix { src = inputs.pi-nvim-src; };

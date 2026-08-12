@@ -73,6 +73,7 @@ return {
   {
     'blink.nvim',
     lazy = false,
+    dep_of = { 'neovim-project' },
     keys = {
       chartoggle(';'),
       chartoggle(','),

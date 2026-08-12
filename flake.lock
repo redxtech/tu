@@ -141,25 +141,19 @@
         "type": "github"
       }
     },
-    "dracula": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+    "dracula-src": {
+      "flake": false,
       "locked": {
-        "lastModified": 1731365634,
-        "narHash": "sha256-4oXpM0irgk5P0GTiL/82GhBrN0Qbdr1M23jmpe0m8nQ=",
+        "lastModified": 1786516468,
+        "narHash": "sha256-dKvT5zlFY0btBaOq11h2Y0FEdrA39/zVXJ4Ye6Pt/IY=",
         "owner": "redxtech",
         "repo": "dracula.nvim",
-        "rev": "6cfaba213db0345ccadb5d3c51e413b2814e83c2",
+        "rev": "3746ff2d38533119f9b8c73b0b1b479a66658cbd",
         "type": "github"
       },
       "original": {
         "owner": "redxtech",
+        "ref": "add-more-support",
         "repo": "dracula.nvim",
         "type": "github"
       }
@@ -746,7 +740,7 @@
         "blink-cmp": "blink-cmp",
         "blink-nvim": "blink-nvim",
         "blink-pairs": "blink-pairs",
-        "dracula": "dracula",
+        "dracula-src": "dracula-src",
         "flake-parts": "flake-parts",
         "llm-agents": "llm-agents",
         "lzextras": "lzextras",

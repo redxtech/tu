@@ -36,15 +36,8 @@ end
 local ok, err = xpcall(function()
   local lze = require('lze')
 
-  assert(lze.state('telescope.nvim') == true, 'Telescope was loaded before its key trigger')
-  vim.api.nvim_feedkeys(vim.keycode('<leader>.'), 'mx', false)
-  assert(
-    vim.wait(2000, function()
-      return lze.state('telescope.nvim') == false
-    end, 10),
-    'Telescope key timed out'
-  )
   assert_loaded('telescope.nvim')
+  vim.api.nvim_feedkeys(vim.keycode('<leader>.'), 'mx', false)
   assert(vim.fn.exists(':Telescope') == 2, ':Telescope disappeared after its key trigger')
   close_telescope()
 
@@ -146,13 +139,9 @@ local ok, err = xpcall(function()
   assert_loaded('fidget.nvim')
   close_telescope()
 
-  assert(lze.state('neovim-project') == true, 'neovim-project was loaded before its dashboard action')
-  local dashboard_action_ok, dashboard_action_err = pcall(vim.cmd, 'Telescope neovim-project history')
-  assert(
-    dashboard_action_ok,
-    'dashboard sessions action did not lazy-load neovim-project: ' .. tostring(dashboard_action_err)
-  )
   assert_loaded('neovim-project')
+  local dashboard_action_ok, dashboard_action_err = pcall(vim.cmd, 'Telescope neovim-project history')
+  assert(dashboard_action_ok, 'dashboard sessions action failed: ' .. tostring(dashboard_action_err))
   close_telescope()
 
   vim.wait(100, function()

@@ -62,10 +62,9 @@
       inputs.neovim-nightly-overlay.follows = "neovim-nightly-overlay";
     };
 
-    dracula = {
-      url = "github:redxtech/dracula.nvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
+    dracula-src = {
+      url = "github:redxtech/dracula.nvim/add-more-support";
+      flake = false;
     };
 
     sharing-src = {
@@ -151,7 +150,8 @@
                       export XDG_CONFIG_HOME="$HOME/.config"
                       export XDG_CACHE_HOME="$HOME/.cache"
                       export XDG_STATE_HOME="$HOME/.local/state"
-                      mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME"
+                      export XDG_DATA_HOME="$HOME/.local/share"
+                      mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_DATA_HOME/tu"
                       echo "isolated plugin load: $plugin"
                       TU_TEST_PLUGIN="$plugin" \
                       TU_EXPECT_MODULES="$modules" \
@@ -197,11 +197,13 @@
                 export XDG_CONFIG_HOME="$HOME/.config"
                 export XDG_CACHE_HOME="$HOME/.cache"
                 export XDG_STATE_HOME="$HOME/.local/state"
+                export XDG_DATA_HOME="$HOME/.local/share"
                 export TU_TRIGGER_DIR="$TMPDIR/triggers"
                 mkdir -p \
                   "$XDG_CONFIG_HOME" \
                   "$XDG_CACHE_HOME" \
                   "$XDG_STATE_HOME" \
+                  "$XDG_DATA_HOME/tu" \
                   "$TU_TRIGGER_DIR/templates"
                 printf '%s\n' '[package]' 'name = "trigger-smoke"' 'version = "0.1.0"' > "$TU_TRIGGER_DIR/Cargo.toml"
                 printf '%s\n' '[dependencies]' > "$TU_TRIGGER_DIR/sample.toml"
@@ -217,17 +219,28 @@
               tu-startup = pkgs.runCommand "tu-startup-check" { } ''
                 export HOME="$TMPDIR/home"
                 export XDG_CONFIG_HOME="$HOME/.config"
-                mkdir -p "$XDG_CONFIG_HOME"
+                export XDG_DATA_HOME="$HOME/.local/share"
+                mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/tu"
                 ${config.packages.tu}/bin/tu --cmd "luafile ${./tests/pre-init.lua}" --headless \
                   "+luafile ${./tests/smoke.lua}" \
                   "+sleep 100m"
                 touch "$out"
               '';
 
+              tu-session-restore =
+                pkgs.runCommand "tu-session-restore-check" { nativeBuildInputs = [ pkgs.findutils ]; }
+                  ''
+                    TU_PACKAGE=${config.packages.tu} \
+                    TU_SESSION_RESTORE_TEST=${./tests/session-restore.lua} \
+                      ${pkgs.bash}/bin/bash ${./tests/session-restore.sh}
+                    touch "$out"
+                  '';
+
               tu-dev-fallback = pkgs.runCommand "tu-dev-fallback-check" { } ''
                 export HOME="$TMPDIR/home"
                 export XDG_CONFIG_HOME="$HOME/.config"
-                mkdir -p "$XDG_CONFIG_HOME"
+                export XDG_DATA_HOME="$HOME/.local/share"
+                mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/tu"
                 ${config.packages.tu-dev}/bin/tu-dev --cmd "luafile ${./tests/pre-init.lua}" --headless \
                   "+luafile ${./tests/smoke.lua}" \
                   "+sleep 100m"
@@ -282,7 +295,8 @@
                       export XDG_CONFIG_HOME="$HOME/.config"
                       export XDG_CACHE_HOME="$HOME/.cache"
                       export XDG_STATE_HOME="$HOME/.local/state"
-                      mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME"
+                      export XDG_DATA_HOME="$HOME/.local/share"
+                      mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_DATA_HOME/tu"
                       echo "language workflow: $label ($servers)"
                       (
                         cd "$root/$project"
