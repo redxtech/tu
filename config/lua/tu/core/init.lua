@@ -1,0 +1,18 @@
+return {
+  { import = 'tu.core.colorscheme' },
+  { import = 'tu.core.blink' },
+  { import = 'tu.core.coding' },
+  { import = 'tu.core.dashboard' },
+  { import = 'tu.core.diagnostics' },
+  { import = 'tu.core.formatting' },
+  { import = 'tu.core.lsp' },
+  { import = 'tu.core.movement' },
+  { import = 'tu.core.noice' },
+  { import = 'tu.core.telescope' },
+  { import = 'tu.core.projects' },
+  { import = 'tu.core.sharing' },
+  { import = 'tu.core.tasks' },
+  { import = 'tu.core.terminal' },
+  { import = 'tu.core.treesitter' },
+  { import = 'tu.core.ui' },
+}

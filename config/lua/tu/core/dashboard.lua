@@ -25,7 +25,7 @@ return {
             {
               desc = '󱁿  config',
               group = 'Pink',
-              action = 'NeovimProjectLoad ~/.config/twu',
+              action = 'NeovimProjectLoad ~/.config/tu',
               key = 'c',
             },
             { desc = '󰤆 quit', group = 'Red', action = 'q', key = 'q' },

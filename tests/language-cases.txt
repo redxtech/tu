@@ -1,4 +1,4 @@
-# label|file relative to TWU_LANGUAGE_ROOT|expected filetype|expected clients|optional User event
+# label|file relative to TU_LANGUAGE_ROOT|expected filetype|expected clients|optional User event
 python|python/main.py|python|basedpyright,ruff|
 go|go/main.go|go|gopls|
 typescript|typescript/index.ts|typescript|vtsls|

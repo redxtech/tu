@@ -106,7 +106,7 @@ return {
         vue = { order = { 'vtsls', 'tailwindcss', 'eslint', 'efm' }, exclude = { 'vue_ls' } },
       })
       vim.api.nvim_create_autocmd('LspAttach', {
-        group = vim.api.nvim_create_augroup('TwuLspFormat', { clear = true }),
+        group = vim.api.nvim_create_augroup('TuLspFormat', { clear = true }),
         callback = function(args)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client then

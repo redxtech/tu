@@ -1,5 +1,5 @@
-local original_notify = _G.TWU_ORIGINAL_NOTIFY or vim.notify
-local setup_errors = _G.TWU_SMOKE_ERRORS or {}
+local original_notify = _G.TU_ORIGINAL_NOTIFY or vim.notify
+local setup_errors = _G.TU_SMOKE_ERRORS or {}
 
 local function capture_notify(message, level, opts)
   if type(level) == 'number' and level >= vim.log.levels.ERROR then
@@ -10,7 +10,7 @@ local function capture_notify(message, level, opts)
 end
 
 local function run_assertions()
-  assert(vim.g.twu_config_loaded == true, 'bundled config marker missing')
+  assert(vim.g.tu_config_loaded == true, 'bundled config marker missing')
 
   local lze = require('lze')
   vim.notify = capture_notify
@@ -316,7 +316,7 @@ local function finish()
     if final_ok then
       vim.cmd('qall')
     else
-      local message = 'twu smoke check failed: ' .. tostring(final_err)
+      local message = 'tu smoke check failed: ' .. tostring(final_err)
       io.stderr:write(message .. '\n')
       vim.api.nvim_err_writeln(message)
       vim.cmd('cquit 1')

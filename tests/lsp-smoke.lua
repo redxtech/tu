@@ -1,4 +1,4 @@
-local smoke_dir = assert(vim.env.TWU_LSP_SMOKE_DIR, 'TWU_LSP_SMOKE_DIR is not set')
+local smoke_dir = assert(vim.env.TU_LSP_SMOKE_DIR, 'TU_LSP_SMOKE_DIR is not set')
 
 local function client_for_buffer(name, bufnr)
   for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
@@ -49,6 +49,6 @@ stop_clients()
 if ok then
   vim.cmd('qall!')
 else
-  vim.api.nvim_err_writeln('twu LSP smoke check failed: ' .. tostring(err))
+  vim.api.nvim_err_writeln('tu LSP smoke check failed: ' .. tostring(err))
   vim.cmd('cquit 1')
 end

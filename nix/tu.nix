@@ -16,11 +16,11 @@ let
     lazy = true;
   };
 
-  bundledConfig = config.twu.configDirectory;
+  bundledConfig = config.tu.configDirectory;
   bundledConfigLua = lib.generators.toLua { } bundledConfig;
   devConfigLua = lib.generators.mkLuaInline ''
     (function()
-      local dev = vim.fn.expand("~/.config/twu")
+      local dev = vim.fn.expand("~/.config/tu")
       if vim.fn.filereadable(dev .. "/init.lua") == 1
           or vim.fn.filereadable(dev .. "/init.vim") == 1 then
         return dev
@@ -28,7 +28,7 @@ let
 
       vim.schedule(function()
         vim.notify(
-          "tu-dev: ~/.config/twu/init.lua was not found; using the bundled configuration",
+          "tu-dev: ~/.config/tu/init.lua was not found; using the bundled configuration",
           vim.log.levels.WARN,
           { title = "tu-dev" }
         )
@@ -40,21 +40,21 @@ in
 {
   imports = [ wlib.wrapperModules.neovim ];
 
-  options.twu = {
+  options.tu = {
     configDirectory = lib.mkOption {
       type = lib.types.path;
       default = ../config;
       description = "Immutable configuration bundled into tu.";
     };
 
-    devMode = lib.mkEnableOption "loading configuration from ~/.config/twu with a bundled fallback";
+    devMode = lib.mkEnableOption "loading configuration from ~/.config/tu with a bundled fallback";
 
     neovim.useNightly = lib.mkEnableOption "Neovim from neovim-nightly-overlay instead of nixpkgs";
   };
 
   config = {
     package =
-      if config.twu.neovim.useNightly then
+      if config.tu.neovim.useNightly then
         inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.neovim
       else
         pkgs.neovim-unwrapped;
@@ -62,13 +62,13 @@ in
     binName = lib.mkDefault "tu";
 
     settings = {
-      config_directory = if config.twu.devMode then devConfigLua else bundledConfig;
+      config_directory = if config.tu.devMode then devConfigLua else bundledConfig;
       block_normal_config = true;
       dont_link = true;
       aliases = [ ];
     };
 
-    env.NVIM_APPNAME = "twu";
+    env.NVIM_APPNAME = "tu";
 
     hosts = {
       python3.nvim-host.enable = false;

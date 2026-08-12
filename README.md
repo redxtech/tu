@@ -1,4 +1,4 @@
-# twu
+# tu
 
 A portable, fully configured Neovim environment built with
 [`flake-parts`](https://github.com/hercules-ci/flake-parts) and
@@ -18,7 +18,7 @@ The flake exports:
 - `packages.x86_64-linux.tu` — the main `tu` executable with immutable bundled
   configuration.
 - `packages.<system>.tu-dev` — a `tu-dev` executable with the same bundled
-  plugins that reads configuration from `~/.config/twu`.
+  plugins that reads configuration from `~/.config/tu`.
 - `packages.<system>.default` — an alias of `tu`.
 
 Build or install explicitly with:
@@ -31,12 +31,12 @@ nix profile install .#tu
 
 ## Development configuration
 
-`tu-dev` looks for `~/.config/twu/init.lua` (or `init.vim`). A convenient setup
+`tu-dev` looks for `~/.config/tu/init.lua` (or `init.vim`). A convenient setup
 for changing this checkout's Lua without rebuilding is:
 
 ```console
 mkdir -p ~/.config
-ln -s "$PWD/config" ~/.config/twu
+ln -s "$PWD/config" ~/.config/tu
 nix run .#tu-dev
 ```
 
@@ -47,7 +47,7 @@ to the immutable bundled configuration. It never loads `~/.config/nvim`.
 
 ```nix
 {
-  imports = [ inputs.twu.homeManagerModules.default ];
+  imports = [ inputs.tu.homeManagerModules.default ];
 
   wrappers.tu.enable = true;
 }
@@ -65,7 +65,7 @@ is already an input, and the wrapper exposes a single switch:
 {
   wrappers.tu = {
     enable = true;
-    twu.neovim.useNightly = true;
+    tu.neovim.useNightly = true;
   };
 }
 ```
@@ -73,14 +73,14 @@ is already an input, and the wrapper exposes a single switch:
 Downstream flakes can make the same choice while wrapping the exported wrapper:
 
 ```nix
-inputs.twu.wrappers.tu.wrap {
+inputs.tu.wrappers.tu.wrap {
   inherit pkgs;
-  twu.neovim.useNightly = true;
+  tu.neovim.useNightly = true;
 }
 ```
 
 To make this repository's `packages.*.tu` nightly by default, set
-`twu.neovim.useNightly = true` in `nix/tu.nix`.
+`tu.neovim.useNightly = true` in `nix/tu.nix`.
 
 ## Included configuration
 
@@ -121,7 +121,7 @@ and Go toolchains, Terraform tools, and every Treesitter grammar; installation
 is therefore substantially larger than a minimal Neovim package, but it does
 not depend on Mason or runtime downloads.
 
-Configuration remains divided by concern under `config/lua/twu/`: `core`,
+Configuration remains divided by concern under `config/lua/tu/`: `core`,
 `bufferline`, `statusline`, `git`, `langs`, `utils`, `debug`, and `ai`.
 
 ## Plugin sources

@@ -134,8 +134,8 @@
               tu-pack-layout =
                 pkgs.runCommand "tu-pack-layout-check" { nativeBuildInputs = [ pkgs.findutils ]; }
                   ''
-                    TWU_PACKAGE=${config.packages.tu} TWU_BINARY=tu ${pkgs.bash}/bin/bash ${./tests/pack-layout.sh}
-                    TWU_PACKAGE=${config.packages.tu-dev} TWU_BINARY=tu-dev ${pkgs.bash}/bin/bash ${./tests/pack-layout.sh}
+                    TU_PACKAGE=${config.packages.tu} TU_BINARY=tu ${pkgs.bash}/bin/bash ${./tests/pack-layout.sh}
+                    TU_PACKAGE=${config.packages.tu-dev} TU_BINARY=tu-dev ${pkgs.bash}/bin/bash ${./tests/pack-layout.sh}
                     touch "$out"
                   '';
 
@@ -153,10 +153,10 @@
                       export XDG_STATE_HOME="$HOME/.local/state"
                       mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME"
                       echo "isolated plugin load: $plugin"
-                      TWU_TEST_PLUGIN="$plugin" \
-                      TWU_EXPECT_MODULES="$modules" \
-                      TWU_EXPECT_COMMANDS="$commands" \
-                      TWU_EXPECT_DEPENDENCIES="$dependencies" \
+                      TU_TEST_PLUGIN="$plugin" \
+                      TU_EXPECT_MODULES="$modules" \
+                      TU_EXPECT_COMMANDS="$commands" \
+                      TU_EXPECT_DEPENDENCIES="$dependencies" \
                         timeout 30 ${config.packages.tu}/bin/tu \
                           --cmd "luafile ${./tests/pre-init.lua}" \
                           --headless "+luafile ${./tests/plugin-load.lua}"
@@ -184,7 +184,7 @@
                       XDG_CACHE_HOME="$home/.cache" \
                       XDG_STATE_HOME="$home/.local/state" \
                       PI_CODING_AGENT_DIR="$home/.pi/agent" \
-                      WAYLAND_DISPLAY=twu-test \
+                      WAYLAND_DISPLAY=tu-test \
                       PATH=${fakeClipboard}/bin:${pkgs.bash}/bin \
                       ${config.packages.tu}/bin/tu \
                         --cmd "luafile ${./tests/pre-init.lua}" \
@@ -197,17 +197,17 @@
                 export XDG_CONFIG_HOME="$HOME/.config"
                 export XDG_CACHE_HOME="$HOME/.cache"
                 export XDG_STATE_HOME="$HOME/.local/state"
-                export TWU_TRIGGER_DIR="$TMPDIR/triggers"
+                export TU_TRIGGER_DIR="$TMPDIR/triggers"
                 mkdir -p \
                   "$XDG_CONFIG_HOME" \
                   "$XDG_CACHE_HOME" \
                   "$XDG_STATE_HOME" \
-                  "$TWU_TRIGGER_DIR/templates"
-                printf '%s\n' '[package]' 'name = "trigger-smoke"' 'version = "0.1.0"' > "$TWU_TRIGGER_DIR/Cargo.toml"
-                printf '%s\n' '[dependencies]' > "$TWU_TRIGGER_DIR/sample.toml"
-                printf '%s\n' 'local value = 1' 'return value' > "$TWU_TRIGGER_DIR/sample.lua"
-                printf '%s\n' 'body { color: #ff79c6; }' > "$TWU_TRIGGER_DIR/sample.css"
-                printf '%s\n' 'apiVersion: v1' 'kind: ConfigMap' > "$TWU_TRIGGER_DIR/templates/deployment.yaml"
+                  "$TU_TRIGGER_DIR/templates"
+                printf '%s\n' '[package]' 'name = "trigger-smoke"' 'version = "0.1.0"' > "$TU_TRIGGER_DIR/Cargo.toml"
+                printf '%s\n' '[dependencies]' > "$TU_TRIGGER_DIR/sample.toml"
+                printf '%s\n' 'local value = 1' 'return value' > "$TU_TRIGGER_DIR/sample.lua"
+                printf '%s\n' 'body { color: #ff79c6; }' > "$TU_TRIGGER_DIR/sample.css"
+                printf '%s\n' 'apiVersion: v1' 'kind: ConfigMap' > "$TU_TRIGGER_DIR/templates/deployment.yaml"
                 timeout 30 ${config.packages.tu}/bin/tu \
                   --cmd "luafile ${./tests/pre-init.lua}" \
                   --headless "+luafile ${./tests/trigger-smoke.lua}"
@@ -239,10 +239,10 @@
                 export XDG_CONFIG_HOME="$HOME/.config"
                 export XDG_CACHE_HOME="$HOME/.cache"
                 export XDG_STATE_HOME="$HOME/.local/state"
-                export TWU_LSP_SMOKE_DIR="$TMPDIR/lsp-smoke"
-                mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$TWU_LSP_SMOKE_DIR"
-                printf '%s\n' 'local value = 1' 'return value' > "$TWU_LSP_SMOKE_DIR/smoke.lua"
-                printf '%s\n' '{ value = 1; }' > "$TWU_LSP_SMOKE_DIR/smoke.nix"
+                export TU_LSP_SMOKE_DIR="$TMPDIR/lsp-smoke"
+                mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$TU_LSP_SMOKE_DIR"
+                printf '%s\n' 'local value = 1' 'return value' > "$TU_LSP_SMOKE_DIR/smoke.lua"
+                printf '%s\n' '{ value = 1; }' > "$TU_LSP_SMOKE_DIR/smoke.nix"
                 ${config.packages.tu}/bin/tu --headless \
                   "+luafile ${./tests/lsp-smoke.lua}"
                 touch "$out"
@@ -286,10 +286,10 @@
                       echo "language workflow: $label ($servers)"
                       (
                         cd "$root/$project"
-                        TWU_LANGUAGE_LABEL="$label" \
-                        TWU_LANGUAGE_FILETYPE="$filetype" \
-                        TWU_LANGUAGE_SERVERS="$servers" \
-                        TWU_LANGUAGE_USER_EVENT="$user_event" \
+                        TU_LANGUAGE_LABEL="$label" \
+                        TU_LANGUAGE_FILETYPE="$filetype" \
+                        TU_LANGUAGE_SERVERS="$servers" \
+                        TU_LANGUAGE_USER_EVENT="$user_event" \
                           timeout 45 ${config.packages.tu}/bin/tu \
                             --cmd "luafile ${./tests/pre-init.lua}" \
                             --headless "$root/$file" "+luafile ${./tests/language-smoke.lua}"

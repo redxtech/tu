@@ -1,6 +1,6 @@
 local autocmd = vim.api.nvim_create_autocmd
 
-local general = vim.api.nvim_create_augroup('TwuGeneral', { clear = true })
+local general = vim.api.nvim_create_augroup('TuGeneral', { clear = true })
 
 autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
   group = general,

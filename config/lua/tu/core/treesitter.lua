@@ -2,7 +2,7 @@
 local disabled = { nix = true, python = true, go = true, lua = true }
 
 vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('TwuTreesitter', { clear = true }),
+  group = vim.api.nvim_create_augroup('TuTreesitter', { clear = true }),
   callback = function(event)
     if disabled[vim.bo[event.buf].filetype] then
       return

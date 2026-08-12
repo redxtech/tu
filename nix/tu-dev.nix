@@ -1,6 +1,6 @@
 {
   config = {
     binName = "tu-dev";
-    twu.devMode = true;
+    tu.devMode = true;
   };
 }

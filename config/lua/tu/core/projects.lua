@@ -39,7 +39,7 @@ return {
         },
       })
 
-      local group = vim.api.nvim_create_augroup('TwuSessions', { clear = true })
+      local group = vim.api.nvim_create_augroup('TuSessions', { clear = true })
       vim.api.nvim_create_autocmd('User', {
         pattern = 'SessionLoadPost',
         group = group,

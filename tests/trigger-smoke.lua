@@ -1,6 +1,6 @@
-local fixture_dir = assert(vim.env.TWU_TRIGGER_DIR, 'TWU_TRIGGER_DIR is not set')
-local original_notify = _G.TWU_ORIGINAL_NOTIFY or vim.notify
-local setup_errors = _G.TWU_SMOKE_ERRORS or {}
+local fixture_dir = assert(vim.env.TU_TRIGGER_DIR, 'TU_TRIGGER_DIR is not set')
+local original_notify = _G.TU_ORIGINAL_NOTIFY or vim.notify
+local setup_errors = _G.TU_SMOKE_ERRORS or {}
 
 vim.notify = function(message, level, opts)
   if type(level) == 'number' and level >= vim.log.levels.ERROR then

@@ -1,11 +1,11 @@
-local label = assert(vim.env.TWU_LANGUAGE_LABEL, 'TWU_LANGUAGE_LABEL is not set')
-local expected_filetype = assert(vim.env.TWU_LANGUAGE_FILETYPE, 'TWU_LANGUAGE_FILETYPE is not set')
-local expected_servers = vim.split(assert(vim.env.TWU_LANGUAGE_SERVERS, 'TWU_LANGUAGE_SERVERS is not set'), ',', {
+local label = assert(vim.env.TU_LANGUAGE_LABEL, 'TU_LANGUAGE_LABEL is not set')
+local expected_filetype = assert(vim.env.TU_LANGUAGE_FILETYPE, 'TU_LANGUAGE_FILETYPE is not set')
+local expected_servers = vim.split(assert(vim.env.TU_LANGUAGE_SERVERS, 'TU_LANGUAGE_SERVERS is not set'), ',', {
   plain = true,
   trimempty = true,
 })
-local original_notify = _G.TWU_ORIGINAL_NOTIFY or vim.notify
-local setup_errors = _G.TWU_SMOKE_ERRORS or {}
+local original_notify = _G.TU_ORIGINAL_NOTIFY or vim.notify
+local setup_errors = _G.TU_SMOKE_ERRORS or {}
 
 vim.notify = function(message, level, opts)
   if type(level) == 'number' and level >= vim.log.levels.ERROR then
@@ -29,8 +29,8 @@ local ok, err = xpcall(function()
     ('%s activated %s instead of %s'):format(label, vim.bo[bufnr].filetype, expected_filetype)
   )
 
-  if vim.env.TWU_LANGUAGE_USER_EVENT and vim.env.TWU_LANGUAGE_USER_EVENT ~= '' then
-    vim.api.nvim_exec_autocmds('User', { pattern = vim.env.TWU_LANGUAGE_USER_EVENT })
+  if vim.env.TU_LANGUAGE_USER_EVENT and vim.env.TU_LANGUAGE_USER_EVENT ~= '' then
+    vim.api.nvim_exec_autocmds('User', { pattern = vim.env.TU_LANGUAGE_USER_EVENT })
   end
 
   for _, server in ipairs(expected_servers) do

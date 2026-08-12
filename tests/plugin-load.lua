@@ -1,6 +1,6 @@
-local plugin = assert(vim.env.TWU_TEST_PLUGIN, 'TWU_TEST_PLUGIN is not set')
-local original_notify = _G.TWU_ORIGINAL_NOTIFY or vim.notify
-local setup_errors = _G.TWU_SMOKE_ERRORS or {}
+local plugin = assert(vim.env.TU_TEST_PLUGIN, 'TU_TEST_PLUGIN is not set')
+local original_notify = _G.TU_ORIGINAL_NOTIFY or vim.notify
+local setup_errors = _G.TU_SMOKE_ERRORS or {}
 
 local function split(value)
   if value == nil or value == '' then
@@ -30,14 +30,14 @@ local ok, err = xpcall(function()
     return false
   end, 10)
 
-  for _, dependency in ipairs(split(vim.env.TWU_EXPECT_DEPENDENCIES)) do
+  for _, dependency in ipairs(split(vim.env.TU_EXPECT_DEPENDENCIES)) do
     assert(lze.state(dependency) == false, plugin .. ' did not load dependency ' .. dependency)
   end
-  for _, module in ipairs(split(vim.env.TWU_EXPECT_MODULES)) do
+  for _, module in ipairs(split(vim.env.TU_EXPECT_MODULES)) do
     local loaded, module_err = pcall(require, module)
     assert(loaded, ('%s failed to require %s: %s'):format(plugin, module, module_err))
   end
-  for _, command in ipairs(split(vim.env.TWU_EXPECT_COMMANDS)) do
+  for _, command in ipairs(split(vim.env.TU_EXPECT_COMMANDS)) do
     assert(vim.fn.exists(':' .. command) == 2, ('%s lost :%s after loading'):format(plugin, command))
   end
   assert(#setup_errors == 0, plugin .. ' emitted setup errors: ' .. table.concat(setup_errors, ' | '))

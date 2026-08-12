@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${TWU_PACKAGE:?TWU_PACKAGE must point to the wrapped Neovim package}"
+: "${TU_PACKAGE:?TU_PACKAGE must point to the wrapped Neovim package}"
 
-pack_dir=$(find "$TWU_PACKAGE" -mindepth 1 -maxdepth 1 -type d -name '*-packdir' -print -quit)
+pack_dir=$(find "$TU_PACKAGE" -mindepth 1 -maxdepth 1 -type d -name '*-packdir' -print -quit)
 [[ -n "$pack_dir" ]]
 pack_root="$pack_dir/pack/myNeovimPackages"
 start_dir="$pack_root/start"
@@ -27,6 +27,6 @@ if [[ -s "$duplicates" ]]; then
   exit 1
 fi
 
-: "${TWU_BINARY:=tu}"
-[[ -x "$TWU_PACKAGE/bin/$TWU_BINARY" ]]
-[[ $(find "$TWU_PACKAGE/bin" -mindepth 1 -maxdepth 1 | wc -l) -eq 1 ]]
+: "${TU_BINARY:=tu}"
+[[ -x "$TU_PACKAGE/bin/$TU_BINARY" ]]
+[[ $(find "$TU_PACKAGE/bin" -mindepth 1 -maxdepth 1 | wc -l) -eq 1 ]]
