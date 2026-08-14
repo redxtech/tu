@@ -12,7 +12,10 @@ return {
         overrides = function(colors)
           return {
             Normal = { bg = colors.bg },
+            NeogitDiffAdd = { fg = colors.green, bg = '#003A00' },
+            NeogitDiffAddHighlight = { fg = colors.bright_green, bg = '#003A00' },
             DiffviewDiffAdd = { fg = colors.green, bg = '#003A00' },
+            TabLineSel = { bg = colors.purple },
           }
         end,
       })

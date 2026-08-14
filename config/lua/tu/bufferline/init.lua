@@ -9,7 +9,7 @@ return {
     after = function()
       require('bufferline').setup({
         options = {
-          themable = true,
+          themable = false,
           indicator = { style = 'underline' },
           separator_style = 'slant',
           show_tab_indicators = true,
