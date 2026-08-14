@@ -55,6 +55,7 @@ diffview.nvim||DiffviewOpen|
 neogit|neogit|Neogit|diffview.nvim,telescope.nvim
 gitlinker.nvim|gitlinker|GitLink|
 gitsigns.nvim|gitsigns||
+wt.nvim|worktrunk|Worktrunk|telescope.nvim
 lazydev.nvim|lazydev||
 venv-selector.nvim|venv-selector|VenvSelect|
 rustaceanvim|||

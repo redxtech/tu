@@ -749,7 +749,8 @@
         "nix-wrapper-modules": "nix-wrapper-modules",
         "nixpkgs": "nixpkgs_4",
         "pi-nvim-src": "pi-nvim-src",
-        "sharing-src": "sharing-src"
+        "sharing-src": "sharing-src",
+        "wt-nvim-src": "wt-nvim-src"
       }
     },
     "rust-analyzer-src": {
@@ -833,6 +834,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "wt-nvim-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786431625,
+        "narHash": "sha256-0QOjLnz5w73ABpFprprW3fsRZrmmsPlgZ9XznLRswVU=",
+        "owner": "emeren",
+        "repo": "wt.nvim",
+        "rev": "f5fcdc148ff4e7867354d28be0c9ee211be6f3ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emeren",
+        "repo": "wt.nvim",
         "type": "github"
       }
     }

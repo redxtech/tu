@@ -1,5 +1,17 @@
 return {
   {
+    'wt.nvim',
+    cmd = 'Worktrunk',
+    keys = {
+      { '<leader>gw', '<cmd>Worktrunk list<cr>', desc = 'List worktrees' },
+      { '<leader>gW', '<cmd>Worktrunk create<cr>', desc = 'Create worktree' },
+    },
+    after = function()
+      require('worktrunk').setup({})
+      require('telescope').load_extension('worktrunk')
+    end,
+  },
+  {
     'diffview.nvim',
     dep_of = { 'neogit' },
     cmd = {

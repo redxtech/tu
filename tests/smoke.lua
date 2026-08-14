@@ -36,6 +36,13 @@ local function run_assertions()
   assert(vim.fn.exists(':Telescope') == 2, 'Telescope command disappeared after lazy loading')
   assert(vim.fn.maparg('<leader>.', 'n') ~= '', 'Telescope buffer mapping missing')
 
+  local wt_state = lze.state('wt.nvim')
+  assert(wt_state ~= nil, 'wt.nvim is not registered with lze')
+  if wt_state == true then
+    lze.trigger_load('wt.nvim')
+  end
+  assert(require('telescope').extensions.worktrunk ~= nil, 'wt.nvim Telescope provider was not loaded')
+
   for _, name in ipairs({
     'dracula.nvim',
     'blink.cmp',

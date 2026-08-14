@@ -44,6 +44,7 @@ in
   sharing-nvim = pkgs.callPackage ./sharing-nvim.nix { src = inputs.sharing-src; };
   # nixpkgs' pi-nvim attribute is a different project.
   pi-nvim = pkgs.callPackage ./pi-nvim.nix { src = inputs.pi-nvim-src; };
+  wt-nvim = pkgs.callPackage ./wt-nvim.nix { src = inputs.wt-nvim-src; };
 
   any-jump-vim = fromSources "any-jump-vim-pechorin" "any-jump-vim";
   better-escape-nvim = fromSources "better-escape-nvim-max397574" "better-escape-nvim";

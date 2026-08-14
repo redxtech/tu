@@ -200,6 +200,7 @@ in
           (optionalPlugin "diffview.nvim" plugins.diffview-nvim)
           (optionalPlugin "gitlinker.nvim" plugins.gitlinker-nvim)
           (optionalPlugin "gitsigns.nvim" plugins.gitsigns-nvim)
+          (optionalPlugin "wt.nvim" plugins.wt-nvim)
         ];
       };
 
@@ -267,6 +268,7 @@ in
         trashy
         tree-sitter
         universal-ctags
+        worktrunk
         zoxide
 
         dprint

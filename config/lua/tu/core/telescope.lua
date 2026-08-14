@@ -14,6 +14,7 @@ return {
       'smart-open.nvim',
       'telescope-zoxide',
       'telescope-repo.nvim',
+      'wt.nvim',
     },
     keys = {
       { '<leader>.', '<cmd>Telescope buffers sort_mru=true sort_lastused=true<cr>', desc = 'Buffers' },

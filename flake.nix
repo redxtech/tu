@@ -76,6 +76,11 @@
       url = "github:alex35mil/pi.nvim";
       flake = false;
     };
+
+    wt-nvim-src = {
+      url = "github:emeren/wt.nvim";
+      flake = false;
+    };
   };
 
   outputs =
