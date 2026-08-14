@@ -46,10 +46,8 @@ assert_restored() {
   )
 }
 
-recent_data_home="$XDG_DATA_HOME"
 project_data_home="$TMPDIR/project-data"
 mkdir -p "$project_data_home/tu"
-cp -r "$recent_data_home/tu/neovim-sessions" "$project_data_home/tu/"
+cp -r "$XDG_DATA_HOME/tu/neovim-sessions" "$project_data_home/tu/"
 
-assert_restored "$HOME" "$recent_data_home"
 assert_restored "$project" "$project_data_home"

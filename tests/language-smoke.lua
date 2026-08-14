@@ -1,4 +1,5 @@
 local label = assert(vim.env.TU_LANGUAGE_LABEL, 'TU_LANGUAGE_LABEL is not set')
+local expected_file = assert(vim.env.TU_LANGUAGE_FILE, 'TU_LANGUAGE_FILE is not set')
 local expected_filetype = assert(vim.env.TU_LANGUAGE_FILETYPE, 'TU_LANGUAGE_FILETYPE is not set')
 local expected_servers = vim.split(assert(vim.env.TU_LANGUAGE_SERVERS, 'TU_LANGUAGE_SERVERS is not set'), ',', {
   plain = true,
@@ -23,14 +24,17 @@ local function client_for_buffer(name, bufnr)
 end
 
 local ok, err = xpcall(function()
-  local bufnr = vim.api.nvim_get_current_buf()
+  local bufnr = vim.fn.bufnr(expected_file)
+  assert(bufnr >= 0 and vim.api.nvim_buf_is_loaded(bufnr), ('%s did not load %s'):format(label, expected_file))
   assert(
     vim.bo[bufnr].filetype == expected_filetype,
     ('%s activated %s instead of %s'):format(label, vim.bo[bufnr].filetype, expected_filetype)
   )
 
   if vim.env.TU_LANGUAGE_USER_EVENT and vim.env.TU_LANGUAGE_USER_EVENT ~= '' then
-    vim.api.nvim_exec_autocmds('User', { pattern = vim.env.TU_LANGUAGE_USER_EVENT })
+    vim.api.nvim_buf_call(bufnr, function()
+      vim.api.nvim_exec_autocmds('User', { pattern = vim.env.TU_LANGUAGE_USER_EVENT })
+    end)
   end
 
   for _, server in ipairs(expected_servers) do
@@ -44,7 +48,9 @@ local ok, err = xpcall(function()
     assert(client.server_capabilities.hoverProvider, server .. ' did not advertise hover support')
   end
 
-  local definition_map = vim.fn.maparg('gd', 'n', false, true)
+  local definition_map = vim.api.nvim_buf_call(bufnr, function()
+    return vim.fn.maparg('gd', 'n', false, true)
+  end)
   assert(definition_map.buffer == 1, label .. ' did not install the buffer-local gd mapping')
   assert(#setup_errors == 0, label .. ' emitted setup errors: ' .. table.concat(setup_errors, ' | '))
 end, debug.traceback)
