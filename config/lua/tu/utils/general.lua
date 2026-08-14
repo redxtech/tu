@@ -13,7 +13,6 @@ vim.keymap.set('v', '<A-j>', ":move '>+1<cr>gv=gv", { desc = 'Move block down' }
 
 return {
   { 'nvim-numbertoggle', event = 'UIEnter' },
-  { 'tabs-vs-spaces.nvim', event = 'BufReadPost' },
   {
     'oil.nvim',
     keys = { { '-', '<cmd>Oil<cr>', desc = 'Open parent directory' } },

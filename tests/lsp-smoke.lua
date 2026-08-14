@@ -24,7 +24,9 @@ local function assert_lsp(file, filetype, server)
   local client = assert(client_for_buffer(server, bufnr), server .. ' client disappeared after attaching')
   assert(client.server_capabilities.hoverProvider, server .. ' did not advertise hover support')
 
-  local definition_map = vim.fn.maparg('gd', 'n', false, true)
+  local definition_map = vim.api.nvim_buf_call(bufnr, function()
+    return vim.fn.maparg('gd', 'n', false, true)
+  end)
   assert(definition_map.buffer == 1, server .. ' did not install the buffer-local gd mapping')
   assert(definition_map.desc == 'LSP: Goto definition', server .. ' installed an unexpected gd mapping')
 end

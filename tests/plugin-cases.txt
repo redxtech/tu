@@ -64,7 +64,8 @@ nvim-ts-autotag|nvim-ts-autotag||
 tsc.nvim|tsc|TSC|
 vim-helm|||
 nvim-numbertoggle|||
-tabs-vs-spaces.nvim|||
+guess-indent.nvim|guess-indent|GuessIndent|
+tabs-vs-spaces.nvim|tabs-vs-spaces|TabsVsSpacesToggle|
 oil.nvim|oil|Oil|
 pi.nvim|pi|Pi|img-clip.nvim
 scrollofffraction.nvim|||

@@ -107,6 +107,7 @@ local function run_assertions()
     'tsc.nvim',
     'vim-helm',
     'nvim-numbertoggle',
+    'guess-indent.nvim',
     'tabs-vs-spaces.nvim',
     'oil.nvim',
     'scrollofffraction.nvim',

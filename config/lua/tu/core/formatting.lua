@@ -2,6 +2,13 @@ local function efm_tool(kind, name)
   return require(('efmls-configs.%ss.%s'):format(kind, name))
 end
 
+local function prettier_with_editor_indent()
+  -- project config wins; otherwise EFM forwards guess-indent's buffer-local indentation settings.
+  local prettier = vim.deepcopy(efm_tool('formatter', 'prettier_d'))
+  prettier.formatCommand = prettier.formatCommand .. ' ${--tab-width=tabSize} ${--use-tabs:!insertSpaces}'
+  return prettier
+end
+
 return {
   {
     'efmls-configs-nvim',
@@ -70,7 +77,12 @@ return {
       }
       local formatter = vim.fn.filereadable(vim.fn.getcwd() .. '/biome.json') == 1 and 'biome' or 'prettier_d'
       for _, filetype in ipairs(web) do
-        set_tools(filetype, 'formatter', { formatter })
+        if formatter == 'prettier_d' then
+          languages[filetype] = languages[filetype] or {}
+          table.insert(languages[filetype], prettier_with_editor_indent())
+        else
+          set_tools(filetype, 'formatter', { formatter })
+        end
       end
 
       vim.lsp.config('efm', {
@@ -100,7 +112,6 @@ return {
     after = function()
       require('lsp-format').setup({
         html = { exclude = { 'html' } },
-        lua = { order = { 'emmylua_ls', 'efm' } },
         markdown = { order = { 'dprint', 'marksman', 'efm' } },
         sh = { exclude = { 'efm' } },
         vue = { order = { 'vtsls', 'tailwindcss', 'eslint', 'efm' }, exclude = { 'vue_ls' } },
@@ -110,7 +121,20 @@ return {
         callback = function(args)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client then
-            require('lsp-format').on_attach(client, args.buf)
+            -- todo: re-enable emmylua after lsp-format stops forwarding internal options to LSP formatting requests.
+            if client.name == 'emmylua_ls' then
+              return
+            end
+
+            local lsp_format = require('lsp-format')
+            local filetypes = vim.split(vim.bo[args.buf].filetype, '.', { plain = true, trimempty = true })
+            -- lsp-format defaults to BufWritePost; use BufWritePre so the first save includes formatting.
+            for _, filetype in ipairs(filetypes) do
+              local options = lsp_format.format_options[filetype] or {}
+              options.sync = true
+              lsp_format.format_options[filetype] = options
+            end
+            lsp_format.on_attach(client, args.buf)
           end
         end,
       })

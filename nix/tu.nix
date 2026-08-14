@@ -234,6 +234,7 @@ in
           (optionalPlugin "oil.nvim" plugins.oil-nvim)
           (optionalPlugin "screenkey.nvim" plugins.screenkey-nvim)
           (optionalPlugin "scrollofffraction.nvim" plugins.scrollofffraction-nvim)
+          (optionalPlugin "guess-indent.nvim" plugins.guess-indent-nvim)
           (optionalPlugin "sort.nvim" plugins.sort-nvim)
           (optionalPlugin "tabs-vs-spaces.nvim" plugins.tabs-vs-spaces-nvim)
           (optionalPlugin "url-open" plugins.url-open)

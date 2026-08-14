@@ -110,6 +110,7 @@ in
   satellite-nvim = fromSources "satellite-nvim-lewis6991" "satellite-nvim";
   screenkey-nvim = fromSources "screenkey-nvim-NStefan002" "screenkey-nvim";
   scrollofffraction-nvim = fromSources "scrollofffraction-nvim-nkakouros-original" "scrollofffraction-nvim";
+  guess-indent-nvim = fromSources "guess-indent-nvim-NMAC427" "guess-indent-nvim";
   smart-open-nvim = fromSources "smart-open-nvim-danielfalk" "smart-open-nvim";
   sort-nvim = fromSources "sort-nvim-sQVe" "sort-nvim";
   sqlite-lua = fromSources "sqlite-lua-kkharji" "sqlite-lua";

@@ -47,7 +47,7 @@ return {
           end
         end
 
-        if vim.fn.exists(':BlinkTree') == 2 then
+        if #vim.api.nvim_list_uis() > 0 and vim.fn.exists(':BlinkTree') == 2 then
           vim.cmd('BlinkTree open silent')
         end
       end
