@@ -72,7 +72,6 @@ map('n', '<leader>dpS', function()
   require('plenary.profile').stop()
 end, { desc = 'Stop Lua profiling' })
 
-map({ 'n', 'v' }, '<leader>p', '"+p', { desc = 'Paste from clipboard' })
 map({ 'n', 'v' }, '<leader>P', '"+P', { desc = 'Paste before from clipboard' })
 map('v', '<leader>y', '"+y', { desc = 'Yank to clipboard' })
 
