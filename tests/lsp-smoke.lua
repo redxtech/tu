@@ -24,6 +24,21 @@ local function assert_lsp(file, filetype, server)
   local client = assert(client_for_buffer(server, bufnr), server .. ' client disappeared after attaching')
   assert(client.server_capabilities.hoverProvider, server .. ' did not advertise hover support')
 
+  if server == 'emmylua_ls' then
+    assert(
+      vim.wait(10000, function()
+        return vim.iter(vim.diagnostic.get(bufnr)):any(function(diagnostic)
+          return diagnostic.code == 'undefined-global'
+            and diagnostic.message:find('TU_LSP_UNKNOWN_GLOBAL', 1, true) ~= nil
+        end)
+      end, 50),
+      'emmylua_ls did not publish the intentional undefined-global diagnostic'
+    )
+    assert(not vim.iter(vim.diagnostic.get(bufnr)):any(function(diagnostic)
+      return diagnostic.code == 'undefined-global' and diagnostic.message:find('vim', 1, true) ~= nil
+    end), 'emmylua_ls did not recognize the Neovim vim global')
+  end
+
   local definition_map = vim.api.nvim_buf_call(bufnr, function()
     return vim.fn.maparg('gd', 'n', false, true)
   end)

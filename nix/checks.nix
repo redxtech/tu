@@ -212,7 +212,8 @@
           export XDG_DATA_HOME="$HOME/.local/share"
           export TU_LSP_SMOKE_DIR="$TMPDIR/lsp-smoke"
           mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_DATA_HOME/tu" "$TU_LSP_SMOKE_DIR"
-          printf '%s\n' 'local value = 1' 'return value' > "$TU_LSP_SMOKE_DIR/smoke.lua"
+          cp ${../.emmyrc.json} "$TU_LSP_SMOKE_DIR/.emmyrc.json"
+          printf '%s\n' 'vim.g.tu_lsp_smoke = true' 'print(TU_LSP_UNKNOWN_GLOBAL)' > "$TU_LSP_SMOKE_DIR/smoke.lua"
           printf '%s\n' '{ value = 1; }' > "$TU_LSP_SMOKE_DIR/smoke.nix"
           ${config.packages.tu}/bin/tu --headless \
             "+luafile ${../tests/lsp-smoke.lua}"
