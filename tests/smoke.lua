@@ -135,6 +135,20 @@ local function run_assertions()
     end
   end
 
+  local original_buffer = vim.api.nvim_get_current_buf()
+  local dashboard_buffer = vim.api.nvim_create_buf(false, false)
+  local tabs_vs_spaces = require('tabs-vs-spaces')
+  tabs_vs_spaces.highlight(false)
+  vim.api.nvim_set_current_buf(dashboard_buffer)
+  vim.bo[dashboard_buffer].filetype = 'dashboard'
+  vim.api.nvim_buf_set_lines(dashboard_buffer, 0, -1, false, { '  space indentation', '\ttab indentation' })
+  tabs_vs_spaces.highlight()
+  for _, match in ipairs(vim.fn.getmatches()) do
+    assert(match.group ~= 'TabsVsSpaces', 'tabs-vs-spaces was enabled in the dashboard')
+  end
+  vim.api.nvim_set_current_buf(original_buffer)
+  vim.api.nvim_buf_delete(dashboard_buffer, { force = true })
+
   assert(vim.diagnostic.config().virtual_lines == false, 'LSP lines were not disabled by default')
   assert(vim.fn.maparg('<leader>ud', 'n') ~= '', 'verbose diagnostics mapping is missing')
   assert(require('satellite.view').enabled(), 'satellite was disabled by default')

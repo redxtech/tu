@@ -154,6 +154,7 @@ return {
     after = function()
       require('tabs-vs-spaces').setup({
         indentation = 'auto',
+        ignore = { filetypes = { 'dashboard' } },
         standartize_on_save = false,
       })
     end,
