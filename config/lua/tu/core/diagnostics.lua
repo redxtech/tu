@@ -2,6 +2,8 @@ for name, icon in pairs({ Error = '', Warn = '', Hint = '', Info = '
   vim.fn.sign_define('DiagnosticSign' .. name, { text = icon, texthl = 'DiagnosticSign' .. name })
 end
 
+vim.diagnostic.config({ signs = false, virtual_lines = false })
+
 local function trouble_or_quickfix(direction)
   return function()
     local trouble = require('trouble')
@@ -64,14 +66,12 @@ return {
       {
         '<leader>ud',
         function()
-          require('lsp_lines').toggle()
+          local enabled = require('lsp_lines').toggle()
+          vim.diagnostic.config({ signs = enabled })
         end,
         desc = 'Toggle verbose diagnostics',
       },
     },
-    before = function()
-      vim.diagnostic.config({ signs = false, virtual_lines = false })
-    end,
     after = function()
       require('lsp_lines').setup()
     end,

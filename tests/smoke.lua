@@ -11,6 +11,11 @@ end
 
 local function run_assertions()
   assert(vim.g.tu_config_loaded == true, 'bundled config marker missing')
+  assert(vim.diagnostic.config().signs == false, 'diagnostic signs were not disabled before lazy loading')
+
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    assert(vim.bo[bufnr].filetype ~= 'blink-tree', 'headless startup opened a BlinkTree buffer')
+  end
 
   local lze = require('lze')
   vim.notify = capture_notify
@@ -130,7 +135,17 @@ local function run_assertions()
     end
   end
 
-  -- Session manager exposes its command from plugin/session_manager.lua rather
+  assert(vim.diagnostic.config().virtual_lines == false, 'LSP lines were not disabled by default')
+  assert(vim.fn.maparg('<leader>ud', 'n') ~= '', 'verbose diagnostics mapping is missing')
+  assert(require('satellite.view').enabled(), 'satellite was disabled by default')
+  vim.api.nvim_feedkeys(vim.g.mapleader .. 'ud', 'mx', false)
+  assert(vim.diagnostic.config().virtual_lines == true, 'verbose diagnostics mapping did not enable LSP lines')
+  assert(vim.diagnostic.config().signs == true, 'verbose diagnostics mapping did not enable diagnostic signs')
+  vim.api.nvim_feedkeys(vim.g.mapleader .. 'ud', 'mx', false)
+  assert(vim.diagnostic.config().virtual_lines == false, 'verbose diagnostics mapping did not disable LSP lines')
+  assert(vim.diagnostic.config().signs == false, 'verbose diagnostics mapping did not disable diagnostic signs')
+
+  -- session manager exposes its command from plugin/session_manager.lua rather
   -- than setup(); source that bundled plugin file without executing a command.
   vim.cmd.packadd('neovim-session-manager')
 

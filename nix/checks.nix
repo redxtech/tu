@@ -113,6 +113,32 @@
               touch "$out"
             '';
 
+        tu-session-post-load = pkgs.runCommand "tu-session-post-load-check" { } ''
+          export HOME="$TMPDIR/home"
+          export XDG_CONFIG_HOME="$HOME/.config"
+          export XDG_CACHE_HOME="$HOME/.cache"
+          export XDG_STATE_HOME="$HOME/.local/state"
+          export XDG_DATA_HOME="$HOME/.local/share"
+          export TU_SESSION_POST_LOAD_FILE="$TMPDIR/session.md"
+          mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_DATA_HOME/tu"
+          printf '# Session\n' > "$TU_SESSION_POST_LOAD_FILE"
+          ${config.packages.tu}/bin/tu --headless "$TU_SESSION_POST_LOAD_FILE" \
+            "+luafile ${../tests/session-post-load.lua}"
+          touch "$out"
+        '';
+
+        tu-blink-tree-ui =
+          let
+            python = pkgs.python3.withPackages (pythonPackages: [ pythonPackages.pynvim ]);
+          in
+          pkgs.runCommand "tu-blink-tree-ui-check" { nativeBuildInputs = [ pkgs.coreutils ]; } ''
+            TU_PACKAGE=${config.packages.tu} \
+            TU_BLINK_TREE_UI_TEST=${../tests/blink-tree-ui.py} \
+            TU_PYTHON_HOST=${python}/bin/python \
+              ${pkgs.bash}/bin/bash ${../tests/blink-tree-ui.sh}
+            touch "$out"
+          '';
+
         tu-dev-fallback = pkgs.runCommand "tu-dev-fallback-check" { } ''
           export HOME="$TMPDIR/home"
           export XDG_CONFIG_HOME="$HOME/.config"

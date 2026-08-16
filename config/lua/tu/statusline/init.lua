@@ -19,18 +19,15 @@ return {
       local nerdtree = require('lualine.extensions.nerdtree')
       require('lualine').setup({
         options = {
-          icons_enabled = vim.g.have_nerd_font == true,
           theme = 'dracula-nvim',
           globalstatus = true,
           disabled_filetypes = { 'dashboard' },
-          component_separators = { left = '|', right = '|' },
-          section_separators = { left = '', right = '' },
           refresh = { statusline = 500, tabline = 1000 },
         },
         sections = {
           lualine_a = { 'mode' },
           lualine_b = { 'branch', 'diff', 'diagnostics' },
-          lualine_c = { 'navic' },
+          lualine_c = { 'filename', 'navic' },
           lualine_x = { 'filesize', 'encoding', 'fileformat', { 'filetype', icon = { align = 'right' } } },
           lualine_y = { 'selectioncount', 'progress' },
           lualine_z = { 'location' },
@@ -49,7 +46,10 @@ return {
           'quickfix',
           'toggleterm',
           'trouble',
-          { sections = vim.deepcopy(nerdtree.sections), filetypes = { 'blink-tree' } },
+          {
+            sections = vim.deepcopy(nerdtree.sections),
+            filetypes = { 'blink-tree' },
+          },
         },
       })
     end,
