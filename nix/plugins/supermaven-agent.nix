@@ -3,8 +3,8 @@
   fetchurl,
 }:
 let
-  platform = if stdenv.isDarwin then "darwin" else "linux-musl";
-  arch = if stdenv.isAarch64 then "aarch64" else "x86_64";
+  platform = if stdenv.hostPlatform.isDarwin then "darwin" else "linux-musl";
+  arch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x86_64";
   hashes = {
     linux-musl = {
       x86_64 = "sha256-lsaS7IoNQUIkTL1Qo+UymeD8y4eX4mPR6XFC2qMlp4g=";

@@ -331,7 +331,7 @@ in
         inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
         plugins.supermaven-agent
       ])
-      ++ lib.optionals pkgs.stdenv.isLinux (
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
         with pkgs;
         [
           wl-clipboard
