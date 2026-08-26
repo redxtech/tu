@@ -9,6 +9,19 @@ local function prettier_with_editor_indent()
   return prettier
 end
 
+local function configured_markdownlint()
+  local markdownlint = vim.deepcopy(efm_tool('linter', 'markdownlint'))
+  -- prompt files intentionally allow formatting that normal markdown files reject.
+  markdownlint.lintCommand = table.concat({
+    -- MD013: line length, MD047: single-line-per-file
+    'rules="MD013 MD047"',
+    -- MD041: first-line-heading, MD032: blanks-around-fences, MD009: trailing-spaces
+    '[ "$(basename "${INPUT}")" = prompt.md ] && rules="$rules MD041 MD032 MD009"',
+    markdownlint.lintCommand .. ' --disable $rules',
+  }, '; ')
+  return markdownlint
+end
+
 return {
   {
     'efmls-configs-nvim',
@@ -41,7 +54,10 @@ return {
       set_tools('json', 'linter', { 'jq' })
       set_tools('proto', 'linter', { 'buf' })
       set_tools('python', 'linter', { 'ruff' })
-      set_tools('markdown', 'linter', { 'markdownlint', 'proselint' })
+      languages.markdown = {
+        configured_markdownlint(),
+        efm_tool('linter', 'proselint'),
+      }
       set_tools('sh', 'linter', { 'shellcheck' })
 
       set_tools('bash', 'formatter', { 'shfmt' })
